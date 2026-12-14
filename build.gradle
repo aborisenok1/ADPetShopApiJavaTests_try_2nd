@@ -7,5 +7,35 @@ repositories {
 }
 
 dependencies {
-    // библиотеки добавим в следующих уроках
+    // JUnit 5
+    testImplementation platform('org.junit:junit-bom:5.14.5')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    // REST Assured
+    testImplementation 'io.rest-assured:rest-assured:5.5.7'
+
+    // Allure 2.x
+    testImplementation platform('io.qameta.allure:allure-bom:2.35.6')
+    testImplementation 'io.qameta.allure:allure-jupiter'
+    testImplementation 'io.qameta.allure:allure-rest-assured'
+
+    // Jackson
+    testImplementation platform('com.fasterxml.jackson:jackson-bom:2.23.1')
+    testImplementation 'com.fasterxml.jackson.core:jackson-databind'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+test {
+    useJUnitPlatform()
+    systemProperty 'allure.results.directory', layout.buildDirectory.dir('allure-results').get().asFile.absolutePath
+    systemProperty 'file.encoding', 'UTF-8'
+
+    testLogging {
+        events 'passed', 'skipped', 'failed'
+        exceptionFormat 'full'
+    }
 }
