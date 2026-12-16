@@ -53,7 +53,4 @@ public class TestPet {
                 .statusCode(200)
                 .body(equalTo("Pet deleted"));
     }
-
-
-
 }
