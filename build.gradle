@@ -8,34 +8,75 @@ repositories {
 
 dependencies {
     // JUnit 5
-    testImplementation platform('org.junit:junit-bom:5.14.5')
-    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.0'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 
-    // REST Assured
-    testImplementation 'io.rest-assured:rest-assured:5.5.7'
+    // RestAssured for API testing
+    testImplementation 'io.rest-assured:rest-assured:5.3.2'
 
-    // Allure 2.x
-    testImplementation platform('io.qameta.allure:allure-bom:2.35.6')
-    testImplementation 'io.qameta.allure:allure-jupiter'
-    testImplementation 'io.qameta.allure:allure-rest-assured'
+    // Allure
+    testImplementation 'io.qameta.allure:allure-junit5:2.24.0'
+    testImplementation 'io.qameta.allure:allure-rest-assured:2.24.0'
 
-    // Jackson
-    testImplementation platform('com.fasterxml.jackson:jackson-bom:2.23.1')
-    testImplementation 'com.fasterxml.jackson.core:jackson-databind'
-}
-
-tasks.withType(JavaCompile).configureEach {
-    options.encoding = 'UTF-8'
+    // Jackson for JSON processing
+    testImplementation 'com.fasterxml.jackson.core:jackson-databind:2.15.2'
+    testImplementation 'com.fasterxml.jackson.core:jackson-annotations:2.15.2'
 }
 
 test {
     useJUnitPlatform()
-    systemProperty 'allure.results.directory', layout.buildDirectory.dir('allure-results').get().asFile.absolutePath
-    systemProperty 'file.encoding', 'UTF-8'
-
-    testLogging {
-        events 'passed', 'skipped', 'failed'
-        exceptionFormat 'full'
-    }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+//plugins {
+//    id 'java'
+//}
+//
+//repositories {
+//    mavenCentral()
+//}
+//
+//dependencies {
+//    // JUnit 5
+//    testImplementation platform('org.junit:junit-bom:5.14.5')
+//    testImplementation 'org.junit.jupiter:junit-jupiter'
+//    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+//
+//    // REST Assured
+//    testImplementation 'io.rest-assured:rest-assured:5.5.7'
+//
+//    // Allure 2.x
+//    testImplementation platform('io.qameta.allure:allure-bom:2.35.6')
+//    testImplementation 'io.qameta.allure:allure-jupiter'
+//    testImplementation 'io.qameta.allure:allure-rest-assured'
+//
+//    // Jackson
+//    testImplementation platform('com.fasterxml.jackson:jackson-bom:2.23.1')
+//    testImplementation 'com.fasterxml.jackson.core:jackson-databind'
+//}
+//
+//tasks.withType(JavaCompile).configureEach {
+//    options.encoding = 'UTF-8'
+//}
+//
+//test {
+//    useJUnitPlatform()
+//    systemProperty 'allure.results.directory', layout.buildDirectory.dir('allure-results').get().asFile.absolutePath
+//    systemProperty 'file.encoding', 'UTF-8'
+//
+//    testLogging {
+//        events 'passed', 'skipped', 'failed'
+//        exceptionFormat 'full'
+//    }
+//}
