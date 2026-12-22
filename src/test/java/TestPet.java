@@ -1,8 +1,13 @@
+import io.qameta.allure.Feature;
+import io.qameta.allure.Owner;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import org.junit.jupiter.api.*;
 
+import static io.qameta.allure.Allure.step;
 import static io.restassured.RestAssured.*;
 import static org.hamcrest.Matchers.equalTo;
 import static org.junit.jupiter.api.Assertions.*;
@@ -26,19 +31,27 @@ public class TestPet {
     }
 
     @Test
+    @Feature("Pet")
+    @Severity(SeverityLevel.CRITICAL)
+    @Owner("Alex Alex")
     public void testDeleteNoneExistentPet() {
-        Response response = given()
-                .contentType(ContentType.JSON)
-                .header("Accept", "application/json")
-                .when()
-                .delete(BASE_URL + "/pet/9999");
+        Response response = step("Отправить DELETE запрос на удаление несуществующего Pet", () ->
+                given()
+                        .contentType(ContentType.JSON)
+                        .header("Accept", "application/json")
+                        .when()
+                        .delete(BASE_URL + "/pet/9999"));
 
         String responseBody = response.getBody().asString();
 
-        assertEquals(200, response.getStatusCode(),
-                "Код ответа не совпал с ожидаемым. Ответ: " + response.getBody().asString());
+        step("Проверить, что статус-код ответа == 200", () ->
+                assertEquals(200, response.getStatusCode(),
+                        "Код ответа не совпал с ожидаемым. Ответ: " + response.getBody().asString())
+        );
 
-        assertEquals("Pet deleted", responseBody, "Текст ошибки не совпал с ожидаемым. Получаем: " + responseBody);
+        step("Проверить, что текст ответа 'Pet deleted'", () ->
+                assertEquals("Pet deleted", responseBody, "Текст ошибки не совпал с ожидаемым. Получаем: " + responseBody)
+        );
     }
 
     @Test
