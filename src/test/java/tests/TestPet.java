@@ -1,3 +1,5 @@
+package tests;
+
 import io.qameta.allure.Feature;
 import io.qameta.allure.Owner;
 import io.qameta.allure.Severity;
@@ -5,6 +7,7 @@ import io.qameta.allure.SeverityLevel;
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
+import models.Pet;
 import org.junit.jupiter.api.*;
 
 import static io.qameta.allure.Allure.step;
@@ -65,5 +68,38 @@ public class TestPet {
                 .log().ifValidationFails()
                 .statusCode(200)
                 .body(equalTo("Pet deleted"));
+    }
+
+    @Test
+    @Feature("Pet")
+    @Severity(SeverityLevel.CRITICAL)
+    @Owner("Alex Alex")
+    public void testUpdateNonExistentPet() {
+        Pet pet = new Pet();
+        pet.setId(9999);
+        pet.setName("Non-existent Pet");
+        pet.setStatus("available");
+
+        Response response = step("Отправить PUT запрос на обновление несуществующего Pet", () ->
+                given()
+                        .contentType(ContentType.JSON)
+                        .header("Accept", "application/json")
+                        .body(pet)
+                        .when()
+                        .put(BASE_URL + "/pet"));
+
+        String responseBody = response.getBody().asString();
+
+        step("Проверить, что статус-код ответа == 404", () ->
+                assertEquals(404, response.getStatusCode(),
+                        "Код ответа не совпал с ожидаемым. Ответ: " + response.getBody().asString())
+        );
+
+        step("Проверить, что текст ответа 'Pet not found'", () ->
+                assertEquals("Pet not found", responseBody, "Текст ошибки не совпал с ожидаемым. Получаем: " + responseBody)
+        );
+
+
+        //{"id": 9999, "name": "Non-existent Pet", "status": "available"}
     }
 }
