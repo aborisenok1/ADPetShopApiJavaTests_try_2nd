@@ -1,9 +1,6 @@
 package tests;
 
-import io.qameta.allure.Feature;
-import io.qameta.allure.Owner;
-import io.qameta.allure.Severity;
-import io.qameta.allure.SeverityLevel;
+import io.qameta.allure.*;
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
@@ -101,7 +98,6 @@ public class TestPet {
         step("Проверить, что текст ответа 'Pet not found'", () ->
                 assertEquals("Pet not found", responseBody, "Текст ошибки не совпал с ожидаемым. Получаем: " + responseBody)
         );
-
 
         //{"id": 9999, "name": "Non-existent Pet", "status": "available"}
     }
